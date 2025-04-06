@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Guides - EduResources</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --accent: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--light);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem 0;
+            background-color: #f5f5f5;
+        }
+        
+        .breadcrumb li {
+            margin: 0 0.5rem;
+        }
+        
+        .breadcrumb li:after {
+            content: '›';
+            margin-left: 1rem;
+            color: #999;
+        }
+        
+        .breadcrumb li:last-child:after {
+            content: '';
+        }
+        
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .category-tabs {
+            display: flex;
+            overflow-x: auto;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            scrollbar-width: thin;
+        }
+        
+        .category-tab {
+            padding: 0.8rem 1.5rem;
+            background: white;
+            border: none;
+            border-radius: 30px;
+            margin-right: 0.8rem;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .category-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .filter-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .filter-group select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .search-bar {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .apply-filters {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .apply-filters:hover {
+            background-color: #2980b9;
+        }
+        
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .guide-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .guide-image {
+            height: 160px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .guide-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .guide-badge {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .guide-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .guide-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .guide-author {
+            color: #666;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        .guide-description {
+            color: #555;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+        
+        .guide-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .guide-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .btn {
+            padding: 0.6rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: var(--dark);
+            margin-right: 0.5rem;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+        
+        .pagination a {
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            margin: 0 0.25rem;
+            text-decoration: none;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .pagination a.active,
+        .pagination a:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .filter-row {
+                flex-direction: column;
+            }
+            
+            .search-bar {
+                min-width: 100%;
+            }
+            
+            .guide-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Edu<span>Resources</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="papers.html">Past Papers</a></li>
+                <li><a href="study-guide.html" class="active">Study Guides</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="page-header">
+        <h1>Comprehensive Study Guides</h1>
+        <p>Expert-created resources to help you master your subjects</p>
+    </div>
+    
+    <ul class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li>Study Guides</li>
+    </ul>
+    
+    <div class="container">
+        <div class="category-tabs">
+            <button class="category-tab active">All Subjects</button>
+            <button class="category-tab">Mathematics</button>
+            <button class="category-tab">Sciences</button>
+            <button class="category-tab">Humanities</button>
+            <button class="category-tab">Languages</button>
+            <button class="category-tab">Professional</button>
+            <button class="category-tab">Test Prep</button>
+        </div>
+        
+        <section class="filter-section">
+            <h2>Find Your Study Guides</h2>
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="subject">Subject</label>
+                    <select id="subject">
+                        <option value="">All Subjects</option>
+                        <option value="math">Mathematics</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="biology">Biology</option>
+                        <option value="history">History</option>
+                        <option value="economics">Economics</option>
+                        <option value="programming">Programming</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="level">Education Level</label>
+                    <select id="level">
+                        <option value="">All Levels</option>
+                        <option value="highschool">High School</option>
+                        <option value="college">College</option>
+                        <option value="university">University</option>
+                        <option value="professional">Professional</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="format">Format</label>
+                    <select id="format">
+                        <option value="">All Formats</option>
+                        <option value="pdf">PDF</option>
+                        <option value="interactive">Interactive</option>
+                        <option value="video">Video Series</option>
+                        <option value="cheatsheet">Cheat Sheet</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-row">
+                <div class="search-bar">
+                    <label for="search">Search Guides</label>
+                    <input type="text" id="search" placeholder="Enter keywords, topics, or authors...">
+                </div>
+                <button class="apply-filters">Apply Filters</button>
+            </div>
+        </section>
+        
+        <section class="guides-listing">
+            <h2>Featured Study Guides</h2>
+            <div class="guides-grid">
+                <!-- Guide 1 -->
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Calculus Study Guide">
+                        <span class="guide-badge">New</span>
+                    </div>
+                    <div class="guide-content">
+                        <h3 class="guide-title">Calculus Made Easy</h3>
+                        <p class="guide-author">by Prof. Sarah Johnson</p>
+                        <p class="guide-description">A comprehensive guide covering all calculus concepts from limits to multivariable calculus with practice problems.</p>
+                        <div class="guide-meta">
+                            <span>85 pages</span>
+                            <span>⭐ 4.8 (120)</span>
+                        </div>
+                        <div class="guide-actions">
+                            <a href="#" class="btn btn-secondary">Preview</a>
+                            <a href="#" class="btn btn-primary">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Guide 2 -->
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Organic Chemistry Study Guide">
+                    </div>
+                    <div class="guide-content">
+                        <h3 class="guide-title">Organic Chemistry Mastery</h3>
+                        <p class="guide-author">by Chemistry Department</p>
+                        <p class="guide-description">Complete reference for organic chemistry reactions, mechanisms, and synthesis strategies.</p>
+                        <div class="guide-meta">
+                            <span>62 pages</span>
+                            <span>⭐ 4.6 (89)</span>
+                        </div>
+                        <div class="guide-actions">
+                            <a href="#" class="btn btn-secondary">Preview</a>
+                            <a href="#" class="btn btn-primary">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Guide 3 -->
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Python Programming Guide">
+                        <span class="guide-badge">Popular</span>
+                    </div>
+                    <div class="guide-content">
+                        <h3 class="guide-title">Python Crash Course</h3>
+                        <p class="guide-author">by Code Academy</p>
+                        <p class="guide-description">Learn Python programming from basics to advanced concepts with practical examples and exercises.</p>
+                        <div class="guide-meta">
+                            <span>Interactive</span>
+                            <span>⭐ 4.9 (215)</span>
+                        </div>
+                        <div class="guide-actions">
+                            <a href="#" class="btn btn-secondary">Preview</a>
+                            <a href="#" class="btn btn-primary">Access</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Guide 4 -->
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="World History Guide">
+                    </div>
+                    <div class="guide-content">
+                        <h3 class="guide-title">World History Timeline</h3>
+                        <p class="guide-author">by Historical Society</p>
+                        <p class="guide-description">Visual timeline of world history from ancient civilizations to modern events with key dates and explanations.</p>
+                        <div class="guide-meta">
+                            <span>Cheat Sheet</span>
+                            <span>⭐ 4.5 (76)</span>
+                        </div>
+                        <div class="guide-actions">
+                            <a href="#" class="btn btn-secondary">Preview</a>
+                            <a href="#" class="btn btn-primary">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Guide 5 -->
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="https://images.unsplash.com/photo-1581094271901-8022df4466f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="SAT Prep Guide">
+                    </div>
+                    <div class="guide-content">
+                        <h3 class="guide-title">SAT Ultimate Prep Guide</h3>
+                        <p class="guide-author">by Test Prep Experts</p>
+                        <p class="guide-description">Complete preparation for SAT with practice tests, strategies, and subject reviews for all sections.</p>
+                        <div class="guide-meta">
+                            <span>210 pages</span>
+                            <span>⭐ 4.7 (142)</span>
+                        </div>
+                        <div class="guide-actions">
+                            <a href="#" class="btn btn-secondary">Preview</a>
+                            <a href="#" class="btn btn-primary">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Guide 6 -->
+                <div class="guide-card">
+                    <div class="guide-image">
+                        <img src="https://images.unsplash.com/photo-1575505586569-646b2ca898fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Microbiology Guide">
+                        <span class="guide-badge">Updated</span>
+                    </div>
+                    <div class="guide-content">
+                        <h3 class="guide-title">Microbiology Visual Guide</h3>
+                        <p class="guide-author">by Dr. Lisa Wong</p>
+                        <p class="guide-description">Illustrated guide to microbiology concepts with detailed diagrams and clinical correlations.</p>
+                        <div class="guide-meta">
+                            <span>Video Series</span>
+                            <span>⭐ 4.8 (93)</span>
+                        </div>
+                        <div class="guide-actions">
+                            <a href="#" class="btn btn-secondary">Preview</a>
+                            <a href="#" class="btn btn-primary">Watch</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination">
+                <a href="#">&laquo;</a>
+                <a href="#" class="active">1</a>
+                <a href="#">2</a>
+                <a href="#">3</a>
+                <a href="#">4</a>
+                <a href="#">5</a>
+                <a href="#">&raquo;</a>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="copyright">
+            &copy; 2023 EduResources. All rights reserved.
+        </div>
+    </footer>
+    
+    <script>
+        // Category tabs functionality
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelector('.category-tab.active').classList.remove('active');
+                this.classList.add('active');
+                // In real implementation, this would filter guides by category
+            });
+        });
+        
+        // Filter functionality
+        document.querySelector('.apply-filters').addEventListener('click', function() {
+            // In a real implementation, this would filter the guides
+            alert('Filters applied! This would filter the study guides in a real implementation.');
+        });
+        
+        // Pagination functionality
+        document.querySelectorAll('.pagination a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.pagination a.active').classList.remove('active');
+                this.classList.add('active');
+                // In real implementation, this would load the appropriate page
+            });
+        });
+    </script>
+</body>
+</html>
