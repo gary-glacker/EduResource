@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Report Generator - Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .settings-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .settings-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .settings-tab.active {
+            border-bottom-color: #3498db;
+            color: #3498db;
+            font-weight: 500;
+        }
+        
+        .settings-tab-content {
+            display: none;
+        }
+        
+        .settings-tab-content.active {
+            display: block;
+        }
+        
+        .settings-form {
+            max-width: 600px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        
+        .form-actions {
+            margin-top: 20px;
+        }
+        
+        .user-list {
+            list-style: none;
+        }
+        
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+        
+        .user-name {
+            font-weight: 500;
+        }
+        
+        .user-role {
+            font-size: 13px;
+            color: #7f8c8d;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .backup-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .backup-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .backup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .backup-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        
+        .backup-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .backup-desc {
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduResources</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="classes.html"><i class="fas fa-users"></i> Classes</a></li>
+                    <li><a href="modules.html"><i class="fas fa-book"></i> Modules</a></li>
+                    <li><a href="students.html"><i class="fas fa-user-graduate"></i> Students</a></li>
+                    <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+                    <li><a href="analytics.html"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                    <li><a href="calendar.html"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+                    <li class="active"><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>System Settings</h1>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="User">
+                    <span id="usernameDisplay">Admin</span>
+                    <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </header>
+
+            <!-- Settings Tabs -->
+            <div class="settings-tabs">
+                <div class="settings-tab active" data-tab="general">General</div>
+                <div class="settings-tab" data-tab="users">User Management</div>
+                <div class="settings-tab" data-tab="backup">Backup & Restore</div>
+                <div class="settings-tab" data-tab="about">About</div>
+            </div>
+
+            <!-- General Settings -->
+            <div class="settings-tab-content active" id="general-settings">
+                <div class="settings-form">
+                    <h3>School Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="schoolName">School Name</label>
+                            <input type="text" id="schoolName" class="form-control" value="Greenfield Academy">
+                        </div>
+                        <div class="form-group">
+                            <label for="schoolLogo">School Logo URL</label>
+                            <input type="text" id="schoolLogo" class="form-control" value="https://via.placeholder.com/150">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="schoolAddress">Address</label>
+                            <input type="text" id="schoolAddress" class="form-control" value="123 Education Street, Kigali">
+                        </div>
+                        <div class="form-group">
+                            <label for="schoolPhone">Phone</label>
+                            <input type="text" id="schoolPhone" class="form-control" value="+250 123 456 789">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="schoolEmail">Email</label>
+                        <input type="email" id="schoolEmail" class="form-control" value="info@greenfield.edu">
+                    </div>
+                    
+                    <h3>Report Settings</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="defaultTemplate">Default Report Template</label>
+                            <select id="defaultTemplate" class="form-control">
+                                <option value="standard">Standard</option>
+                                <option value="visual">Visual</option>
+                                <option value="premium">Premium</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="gradingScale">Grading Scale</label>
+                            <select id="gradingScale" class="form-control">
+                                <option value="percentage">Percentage (0-100%)</option>
+                                <option value="letter">Letter Grades (A-F)</option>
+                                <option value="points">Points (0-20)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="includeComments" checked>
+                            Include Teacher Comments by Default
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="includeGraphs" checked>
+                            Include Performance Graphs by Default
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-primary">Save Settings</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Management -->
+            <div class="settings-tab-content" id="users-settings">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>User Accounts</h3>
+                        <button class="btn btn-primary" id="addUserBtn">
+                            <i class="fas fa-plus"></i> Add User
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <ul class="user-list" id="userList">
+                            <!-- Users will be loaded by JavaScript -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup & Restore -->
+            <div class="settings-tab-content" id="backup-settings">
+                <h3>Data Backup</h3>
+                <p>Create backups of your system data to prevent data loss.</p>
+                
+                <div class="backup-options">
+                    <div class="backup-card" id="downloadBackup">
+                        <div class="backup-icon">
+                            <i class="fas fa-file-download"></i>
+                        </div>
+                        <div class="backup-title">Download Backup</div>
+                        <div class="backup-desc">Download a complete backup of all system data as JSON file</div>
+                    </div>
+                    <div class="backup-card" id="restoreBackup">
+                        <div class="backup-icon">
+                            <i class="fas fa-file-upload"></i>
+                        </div>
+                        <div class="backup-title">Restore Backup</div>
+                        <div class="backup-desc">Upload a previously saved backup file to restore your data</div>
+                    </div>
+                    <div class="backup-card" id="clearData">
+                        <div class="backup-icon">
+                            <i class="fas fa-trash-alt"></i>
+                        </div>
+                        <div class="backup-title">Clear All Data</div>
+                        <div class="backup-desc">Reset the system to its initial state (irreversible)</div>
+                    </div>
+                </div>
+                
+                <input type="file" id="backupFile" style="display: none;" accept=".json">
+                
+                <h3>Automatic Backups</h3>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="autoBackup" checked>
+                        Enable Automatic Daily Backups
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="backupTime">Backup Time</label>
+                    <select id="backupTime" class="form-control">
+                        <option value="00:00">12:00 AM</option>
+                        <option value="01:00">1:00 AM</option>
+                        <option value="02:00">2:00 AM</option>
+                        <option value="03:00" selected>3:00 AM</option>
+                        <!-- More options... -->
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary">Save Backup Settings</button>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div class="settings-tab-content" id="about-settings">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>About School Report Generator</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="about-content">
+                            <div class="about-logo">
+                                <i class="fas fa-graduation-cap fa-5x"></i>
+                            </div>
+                            <div class="about-info">
+                                <h4>School Report Generator</h4>
+                                <p>Version 2.0.0</p>
+                                <p>© 2024 Greenfield Academy. All rights reserved.</p>
+                                <p>A comprehensive school management system for tracking student performance and generating reports.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="system-info">
+                            <h4>System Information</h4>
+                            <table>
+                                <tr>
+                                    <td>Browser</td>
+                                    <td id="browserInfo"></td>
+                                </tr>
+                                <tr>
+                                    <td>Screen Resolution</td>
+                                    <td id="screenInfo"></td>
+                                </tr>
+                                <tr>
+                                    <td>Local Storage</td>
+                                    <td id="storageInfo"></td>
+                                </tr>
+                                <tr>
+                                    <td>Last Backup</td>
+                                    <td>2024-03-15 03:00 AM</td>
+                                </tr>
+                            </table>
+                        </div>
+                        
+                        <div class="support-info">
+                            <h4>Support</h4>
+                            <p>For technical support or feature requests, please contact:</p>
+                            <p><i class="fas fa-envelope"></i> support@schoolreport.edu</p>
+                            <p><i class="fas fa-phone"></i> +250 789 123 456</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New User</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <div class="form-group">
+                        <label for="userName">Full Name</label>
+                        <input type="text" id="userName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userEmail">Email</label>
+                        <input type="email" id="userEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userUsername">Username</label>
+                        <input type="text" id="userUsername" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userPassword">Password</label>
+                        <input type="password" id="userPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="userRole">Role</label>
+                        <select id="userRole" required>
+                            <option value="admin">Administrator</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="viewer">Viewer</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelUserBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            
+            // Display current username
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('usernameDisplay').textContent = user.name;
+                
+                // Only show user management tab for admins
+                if (user.role !== 'admin') {
+                    document.querySelector('.settings-tab[data-tab="users"]').style.display = 'none';
+                }
+            }
+            
+            // Set up tab switching
+            const tabs = document.querySelectorAll('.settings-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs and content
+                    document.querySelectorAll('.settings-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.settings-tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    document.getElementById(`${this.dataset.tab}-settings`).classList.add('active');
+                });
+            });
+            
+            // Load users
+            loadUsers();
+            
+            // Set up backup/restore functionality
+            setupBackupRestore();
+            
+            // Set up system info
+            displaySystemInfo();
+            
+            // Set up user modal
+            setupUserModal();
+        });
+        
+        function loadUsers() {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userList = document.getElementById('userList');
+            
+            userList.innerHTML = users.map(user => `
+                <li class="user-item">
+                    <div class="user-info">
+                        <div class="user-avatar">${user.name.charAt(0)}</div>
+                        <div>
+                            <div class="user-name">${user.name}</div>
+                            <div class="user-role">${user.role.toUpperCase()}</div>
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="btn-icon btn-edit" onclick="editUser('${user.username}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-icon btn-delete" onclick="deleteUser('${user.username}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </li>
+            `).join('');
+        }
+        
+        function setupBackupRestore() {
+            // Download backup
+            document.getElementById('downloadBackup').addEventListener('click', function() {
+                const data = {
+                    classes: JSON.parse(localStorage.getItem('classes')) || [],
+                    modules: JSON.parse(localStorage.getItem('modules')) || [],
+                    students: JSON.parse(localStorage.getItem('students')) || [],
+                    users: JSON.parse(localStorage.getItem('users')) || [],
+                    calendarEvents: JSON.parse(localStorage.getItem('calendarEvents')) || [],
+                    settings: {
+                        schoolName: document.getElementById('schoolName').value,
+                        // Other settings...
+                    },
+                    timestamp: new Date().toISOString()
+                };
+                
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `school_report_backup_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+            
+            // Restore backup
+            document.getElementById('restoreBackup').addEventListener('click', function() {
+                document.getElementById('backupFile').click();
+            });
+            
+            document.getElementById('backupFile').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                if (confirm('Restoring a backup will overwrite all current data. Continue?')) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        try {
+                            const data = JSON.parse(event.target.result);
+                            
+                            if (data.classes) localStorage.setItem('classes', JSON.stringify(data.classes));
+                            if (data.modules) localStorage.setItem('modules', JSON.stringify(data.modules));
+                            if (data.students) localStorage.setItem('students', JSON.stringify(data.students));
+                            if (data.users) localStorage.setItem('users', JSON.stringify(data.users));
+                            if (data.calendarEvents) localStorage.setItem('calendarEvents', JSON.stringify(data.calendarEvents));
+                            
+                            alert('Backup restored successfully!');
+                            window.location.reload();
+                        } catch (error) {
+                            alert('Error restoring backup: ' + error.message);
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            });
+            
+            // Clear data
+            document.getElementById('clearData').addEventListener('click', function() {
+                if (confirm('This will permanently delete all data and cannot be undone. Are you sure?')) {
+                    localStorage.clear();
+                    alert('All data has been cleared. The system will now reload.');
+                    window.location.reload();
+                }
+            });
+        }
+        
+        function displaySystemInfo() {
+            // Browser info
+            const ua = navigator.userAgent;
+            let browserName;
+            
+            if (ua.includes('Firefox')) browserName = 'Firefox';
+            else if (ua.includes('Chrome')) browserName = 'Chrome';
+            else if (ua.includes('Safari')) browserName = 'Safari';
+            else if (ua.includes('Edge')) browserName = 'Edge';
+            else if (ua.includes('Opera')) browserName = 'Opera';
+            else browserName = 'Unknown';
+            
+            document.getElementById('browserInfo').textContent = `${browserName} (${navigator.platform})`;
+            
+            // Screen resolution
+            document.getElementById('screenInfo').textContent = `${window.screen.width} × ${window.screen.height}`;
+            
+            // Local storage
+            let totalSize = 0;
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                const value = localStorage.getItem(key);
+                totalSize += key.length + value.length;
+            }
+            document.getElementById('storageInfo').textContent = `${(totalSize / 1024).toFixed(2)} KB used`;
+        }
+        
+        function setupUserModal() {
+            const modal = document.getElementById('userModal');
+            const addBtn = document.getElementById('addUserBtn');
+            const closeBtn = document.querySelector('#userModal .close');
+            const cancelBtn = document.getElementById('cancelUserBtn');
+            
+            addBtn.onclick = function() {
+                modal.style.display = 'block';
+            }
+            
+            closeBtn.onclick = function() {
+                modal.style.display = 'none';
+            }
+            
+            cancelBtn.onclick = function() {
+                modal.style.display = 'none';
+            }
+            
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = 'none';
+                }
+            }
+            
+            // Handle form submission
+            document.getElementById('userForm').onsubmit = function(e) {
+                e.preventDefault();
+                addNewUser();
+                modal.style.display = 'none';
+                this.reset();
+            };
+        }
+        
+        function addNewUser() {
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const username = document.getElementById('userUsername').value;
+            const password = document.getElementById('userPassword').value;
+            const role = document.getElementById('userRole').value;
+            
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const newUser = {
+                id: 'user-' + Date.now(),
+                name,
+                email,
+                username,
+                password, // In real app, hash the password
+                role
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            loadUsers();
+        }
+        
+        function editUser(username) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const user = users.find(u => u.username === username);
+            
+            if (user) {
+                const modal = document.getElementById('userModal');
+                const form = document.getElementById('userForm');
+                
+                // Fill form with user data
+                document.querySelector('#userModal .modal-header h3').textContent = 'Edit User';
+                document.getElementById('userName').value = user.name;
+                document.getElementById('userEmail').value = user.email;
+                document.getElementById('userUsername').value = user.username;
+                document.getElementById('userPassword').value = ''; // Don't show password
+                document.getElementById('userRole').value = user.role;
+                
+                // Change submit button text
+                document.querySelector('#userForm button[type="submit"]').textContent = 'Update User';
+                
+                // Handle form submission
+                form.onsubmit = function(e) {
+                    e.preventDefault();
+                    
+                    // Update user
+                    user.name = document.getElementById('userName').value;
+                    user.email = document.getElementById('userEmail').value;
+                    user.role = document.getElementById('userRole').value;
+                    
+                    // Only update password if changed
+                    const newPassword = document.getElementById('userPassword').value;
+                    if (newPassword) {
+                        user.password = newPassword; // In real app, hash the password
+                    }
+                    
+                    localStorage.setItem('users', JSON.stringify(users));
+                    loadUsers();
+                    modal.style.display = 'none';
+                    form.reset();
+                };
+                
+                // Show modal
+                modal.style.display = 'block';
+            }
+        }
+        
+        function deleteUser(username) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                let users = JSON.parse(localStorage.getItem('users')) || [];
+                users = users.filter(u => u.username !== username);
+                localStorage.setItem('users', JSON.stringify(users));
+                loadUsers();
+            }
+        }
+    </script>
+</body>
+</html>

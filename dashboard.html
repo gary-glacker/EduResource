@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Report Generator - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-widgets {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .widget {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .widget:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .widget-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .widget-info h3 {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .widget-info span {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            color: var(--primary-color);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .activity-content h4 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+        
+        .activity-content p {
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .activity-time {
+            font-size: 12px;
+            color: #999;
+        }
+        
+        .announcement-card {
+            background-color: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .announcement-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #ff8f00;
+        }
+        
+        .announcement-date {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        
+        .performance-chart-container {
+            height: 300px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-widgets {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduResources</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="classes.html"><i class="fas fa-users"></i> Classes</a></li>
+                    <li><a href="modules.html"><i class="fas fa-book"></i> Modules</a></li>
+                    <li><a href="students.html"><i class="fas fa-user-graduate"></i> Students</a></li>
+                    <li><a href="reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+                    <li><a href="analytics.html"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                    <li><a href="calendar.html"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1>Dashboard</h1>
+                <div class="user-profile">
+                    <img src="user.jpg" alt="User">
+                    <span id="usernameDisplay">Admin</span>
+                    <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+            </header>
+
+            <!-- Announcements -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Announcements</h2>
+                </div>
+                <div class="card-body">
+                    <div class="announcement-card">
+                        <div class="announcement-title">Term 1 Reports Deadline</div>
+                        <div class="announcement-date">March 15, 2024</div>
+                        <p>All term 1 reports must be completed and submitted by Friday, March 22nd.</p>
+                    </div>
+                    <div class="announcement-card">
+                        <div class="announcement-title">Staff Meeting</div>
+                        <div class="announcement-date">March 10, 2024</div>
+                        <p>There will be a staff meeting on Wednesday at 2:00 PM in the conference room.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Widgets -->
+            <div class="dashboard-widgets">
+                <div class="widget">
+                    <div class="widget-icon" style="background-color: #3498db;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="widget-info">
+                        <h3>Classes</h3>
+                        <span id="class-count">0</span>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-icon" style="background-color: #2ecc71;">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="widget-info">
+                        <h3>Students</h3>
+                        <span id="student-count">0</span>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-icon" style="background-color: #e74c3c;">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="widget-info">
+                        <h3>Modules</h3>
+                        <span id="module-count">0</span>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <div class="widget-icon" style="background-color: #f39c12;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="widget-info">
+                        <h3>Pending Reports</h3>
+                        <span id="report-count">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Overview -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Performance Overview</h2>
+                </div>
+                <div class="card-body">
+                    <div class="performance-chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity and Quick Actions -->
+            <div class="flex-container">
+                <div class="flex-item">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Recent Activity</h2>
+                            <a href="#" class="view-all">View All</a>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list" id="recent-activity">
+                                <!-- Activity items will be added by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex-item">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Quick Actions</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-actions">
+                                <button class="btn btn-primary" onclick="location.href='classes.html'">
+                                    <i class="fas fa-plus"></i> Add Class
+                                </button>
+                                <button class="btn btn-success" onclick="location.href='students.html'">
+                                    <i class="fas fa-user-plus"></i> Add Student
+                                </button>
+                                <button class="btn btn-warning" onclick="location.href='modules.html'">
+                                    <i class="fas fa-book-medical"></i> Add Module
+                                </button>
+                                <button class="btn btn-danger" onclick="location.href='reports.html'">
+                                    <i class="fas fa-file-alt"></i> Generate Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            
+            // Display current username
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('usernameDisplay').textContent = user.name;
+            }
+            
+            // Load dashboard data
+            loadDashboardData();
+            renderPerformanceChart();
+        });
+
+        function loadDashboardData() {
+            // Load counts from localStorage
+            const classes = JSON.parse(localStorage.getItem('classes')) || [];
+            const students = JSON.parse(localStorage.getItem('students')) || [];
+            const modules = JSON.parse(localStorage.getItem('modules')) || [];
+            
+            // Update widget counts
+            document.getElementById('class-count').textContent = classes.length;
+            document.getElementById('student-count').textContent = students.length;
+            document.getElementById('module-count').textContent = modules.length;
+            
+            // Calculate pending reports (sample data)
+            const pendingReports = Math.floor(Math.random() * 10);
+            document.getElementById('report-count').textContent = pendingReports;
+            
+            // Generate recent activity
+            const recentActivity = [
+                { 
+                    action: 'New student added', 
+                    details: 'Alice Uwase to Class L4', 
+                    time: '2 hours ago',
+                    icon: 'user-plus'
+                },
+                { 
+                    action: 'Report generated', 
+                    details: 'Term 1 Report for Class L5', 
+                    time: '1 day ago',
+                    icon: 'file-alt'
+                },
+                { 
+                    action: 'Module updated', 
+                    details: 'Mathematics credits changed to 6', 
+                    time: '2 days ago',
+                    icon: 'book'
+                },
+                { 
+                    action: 'Class created', 
+                    details: 'New class L6 for Network Administration', 
+                    time: '3 days ago',
+                    icon: 'users'
+                }
+            ];
+            
+            const activityList = document.getElementById('recent-activity');
+            activityList.innerHTML = recentActivity.map(activity => `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-${activity.icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>${activity.action}</h4>
+                        <p>${activity.details}</p>
+                        <span class="activity-time">${activity.time}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function renderPerformanceChart() {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            // Sample data - in real app, fetch from API
+            const performanceData = {
+                labels: ['Term 1', 'Term 2', 'Term 3'],
+                classAverage: [72, 78, 82],
+                schoolAverage: [68, 74, 79],
+                nationalAverage: [65, 70, 75]
+            };
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: performanceData.labels,
+                    datasets: [
+                        {
+                            label: 'Your Class Average',
+                            data: performanceData.classAverage,
+                            borderColor: 'rgba(52, 152, 219, 1)',
+                            backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true
+                        },
+                        {
+                            label: 'School Average',
+                            data: performanceData.schoolAverage,
+                            borderColor: 'rgba(46, 204, 113, 1)',
+                            backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: false
+                        },
+                        {
+                            label: 'National Average',
+                            data: performanceData.nationalAverage,
+                            borderColor: 'rgba(155, 89, 182, 1)',
+                            backgroundColor: 'rgba(155, 89, 182, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 50,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
