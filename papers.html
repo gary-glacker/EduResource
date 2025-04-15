@@ -4,421 +4,108 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Past Papers - EduResources</title>
-    <style>
-        :root {
-            --primary: #3498db;
-            --secondary: #2ecc71;
-            --dark: #2c3e50;
-            --light: #ecf0f1;
-            --accent: #e74c3c;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
-        }
-        
-        header {
-            background-color: var(--dark);
-            color: white;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--light);
-        }
-        
-        .logo span {
-            color: var(--secondary);
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-        
-        nav ul li {
-            margin-left: 1.5rem;
-        }
-        
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        nav ul li a:hover {
-            color: var(--secondary);
-        }
-        
-        .page-header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 3rem 2rem;
-            text-align: center;
-        }
-        
-        .page-header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        
-        .breadcrumb {
-            display: flex;
-            justify-content: center;
-            list-style: none;
-            padding: 1rem 0;
-            background-color: #f5f5f5;
-        }
-        
-        .breadcrumb li {
-            margin: 0 0.5rem;
-        }
-        
-        .breadcrumb li:after {
-            content: '›';
-            margin-left: 1rem;
-            color: #999;
-        }
-        
-        .breadcrumb li:last-child:after {
-            content: '';
-        }
-        
-        .breadcrumb a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 2rem;
-        }
-        
-        .exam-board-selector {
-            display: flex;
-            overflow-x: auto;
-            padding: 1rem 0;
-            margin-bottom: 2rem;
-            scrollbar-width: thin;
-        }
-        
-        .board-btn {
-            padding: 0.8rem 1.5rem;
-            background: white;
-            border: none;
-            border-radius: 30px;
-            margin-right: 0.8rem;
-            white-space: nowrap;
-            cursor: pointer;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            font-weight: 500;
-            transition: all 0.3s;
-        }
-        
-        .board-btn.active {
-            background-color: var(--primary);
-            color: white;
-        }
-        
-        .filter-section {
-            background-color: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            margin-bottom: 2rem;
-        }
-        
-        .filter-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-        
-        .filter-group {
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        .filter-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-        
-        .filter-group select {
-            width: 100%;
-            padding: 0.7rem;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 1rem;
-        }
-        
-        .apply-filters {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: background-color 0.3s;
-        }
-        
-        .apply-filters:hover {
-            background-color: #2980b9;
-        }
-        
-        .papers-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-        
-        .paper-card {
-            background-color: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        
-        .paper-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-        }
-        
-        .paper-header {
-            background-color: var(--dark);
-            color: white;
-            padding: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .paper-year {
-            background-color: var(--accent);
-            color: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: bold;
-        }
-        
-        .paper-content {
-            padding: 1.5rem;
-        }
-        
-        .paper-title {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-            color: var(--dark);
-        }
-        
-        .paper-meta {
-            color: #666;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-        }
-        
-        .paper-meta span {
-            display: block;
-            margin-bottom: 0.3rem;
-        }
-        
-        .paper-actions {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 1rem;
-        }
-        
-        .btn {
-            padding: 0.6rem 1rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-            text-align: center;
-        }
-        
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
-            flex: 1;
-        }
-        
-        .btn-primary:hover {
-            background-color: #2980b9;
-        }
-        
-        .btn-secondary {
-            background-color: #f0f0f0;
-            color: var(--dark);
-            margin-right: 0.5rem;
-        }
-        
-        .btn-secondary:hover {
-            background-color: #e0e0e0;
-        }
-        
-        .pagination {
-            display: flex;
-            justify-content: center;
-            margin-top: 3rem;
-        }
-        
-        .pagination a {
-            color: var(--dark);
-            padding: 0.5rem 1rem;
-            margin: 0 0.25rem;
-            text-decoration: none;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            transition: background-color 0.3s;
-        }
-        
-        .pagination a.active,
-        .pagination a:hover {
-            background-color: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-        
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 3rem 2rem;
-            text-align: center;
-            margin-top: 3rem;
-        }
-        
-        @media (max-width: 768px) {
-            .filter-row {
-                flex-direction: column;
-            }
-            
-            .paper-card {
-                max-width: 100%;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
 </head>
 <body>
+    <!-- the section of header start -->
     <header>
         <div class="logo">Edu<span>Resources</span></div>
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
                 <li><a href="books.html">Books</a></li>
-                <li><a href="papers.html" class="active">Past Papers</a></li>
-                <li><a href="guides.html">Study Guides</a></li>
-                <li><a href="login.html">Login</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
             </ul>
         </nav>
     </header>
-    
+    <!-- the section of header ends -->
+
+    <!--  the  page haeder contents start -->
     <div class="page-header">
         <h1>Past Examination Papers</h1>
         <p>Access previous years' exam papers to practice and prepare for your tests</p>
     </div>
+    <!-- the page header contents ends -->
     
     <ul class="breadcrumb">
         <li><a href="index.html">Home</a></li>
         <li>Past Papers</li>
     </ul>
     
+    <!-- the of container -->
     <div class="container">
         <div class="exam-board-selector">
             <button class="board-btn active">All Boards</button>
-            <button class="board-btn">Cambridge</button>
-            <button class="board-btn">Edexcel</button>
-            <button class="board-btn">AQA</button>
-            <button class="board-btn">OCR</button>
-            <button class="board-btn">IB</button>
-            <button class="board-btn">SAT</button>
-            <button class="board-btn">ACT</button>
-            <button class="board-btn">State Boards</button>
+            <button class="board-btn">RTB</button>
+            <button class="board-btn">REB</button>
         </div>
-        
+
+        <!-- the section of filter papers start -->
         <section class="filter-section">
             <h2>Filter Papers</h2>
             <div class="filter-row">
                 <div class="filter-group">
-                    <label for="subject">Subject</label>
-                    <select id="subject">
-                        <option value="">All Subjects</option>
-                        <option value="math">Mathematics</option>
-                        <option value="physics">Physics</option>
-                        <option value="chemistry">Chemistry</option>
-                        <option value="biology">Biology</option>
-                        <option value="english">English</option>
-                        <option value="history">History</option>
-                        <option value="geography">Geography</option>
-                        <option value="economics">Economics</option>
+                    <label for="boards">Boards</label>
+                    <select id="boards">
+                        <option value="">-- Select Boards --</option>
+                        <option value="reb">Rwanda Education Board</option>
+                        <option value="rtb">Rwanda TVET Board</option>
                     </select>
                 </div>
                 <div class="filter-group">
-                    <label for="level">Education Level</label>
-                    <select id="level">
-                        <option value="">All Levels</option>
-                        <option value="gcse">GCSE</option>
-                        <option value="alevel">A-Level</option>
-                        <option value="ib">IB Diploma</option>
-                        <option value="ap">AP</option>
-                        <option value="undergrad">Undergraduate</option>
+                    <label for="subject">Sectors or Levels</label>
+                    <select id="subject" disabled>
+                       
+                        <!-- sector or level insert fro js-->
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="level">Class or Trade</label>
+                    <select id="level" disabled>
+                        <!-- class or trade  insert from js -->
                     </select>
                 </div>
                 <div class="filter-group">
                     <label for="year">Year</label>
                     <select id="year">
                         <option value="">All Years</option>
-                        <option value="2023">2023</option>
-                        <option value="2022">2022</option>
-                        <option value="2021">2021</option>
+                        <option value="2024-2025">2024-2025</option>
+                        <option value="2023-2024">2023-2024</option>
+                        <option value="2022-2023">2022-2023</option>
+                        <option value="2021-2022">2021-2022</option>
                         <option value="2020">2020</option>
-                        <option value="2019">2019</option>
                     </select>
                 </div>
             </div>
+            
             <div class="filter-row">
+                <div class="filter-group">
+                    <label for="Modules">Subjects</label>
+                    <select id="Modules" disabled>
+                        
+                    </select>
+                </div>
                 <div class="filter-group">
                     <label for="paper-type">Paper Type</label>
                     <select id="paper-type">
                         <option value="">All Types</option>
-                        <option value="main">Main Exam</option>
-                        <option value="specimen">Specimen Paper</option>
-                        <option value="mock">Mock Exam</option>
-                        <option value="supplement">Supplementary</option>
+                        <option value="main">National Examination</option>
+                        <option value="specimen">Third Term Examination</option>
+                        <option value="mock">District examination</option>
                     </select>
                 </div>
                 <button class="apply-filters">Apply Filters</button>
             </div>
         </section>
+        <!-- the section of filter papers ends -->
         
+        <!-- the section of paper listing start -->
         <section class="papers-listing">
             <h2>Available Papers</h2>
             <div class="papers-grid">
-                <!-- Paper 1 -->
-                <div class="paper-card">
+                <div class="paper-card" data-board="reb" data-subject="Mathematics" data-year="2023-2024" data-type="main">
                     <div class="paper-header">
                         <span>Mathematics</span>
                         <span class="paper-year">2023</span>
@@ -426,7 +113,7 @@
                     <div class="paper-content">
                         <h3 class="paper-title">A-Level Mathematics Paper 1</h3>
                         <div class="paper-meta">
-                            <span><strong>Board:</strong> Edexcel</span>
+                            <span><strong>Board:</strong> REB</span>
                             <span><strong>Code:</strong> 9MA0/01</span>
                             <span><strong>Pages:</strong> 24</span>
                         </div>
@@ -437,8 +124,7 @@
                     </div>
                 </div>
                 
-                <!-- Paper 2 -->
-                <div class="paper-card">
+                <div class="paper-card" data-board="AQA" data-subject="Physics" data-year="2022" data-type="main">
                     <div class="paper-header">
                         <span>Physics</span>
                         <span class="paper-year">2022</span>
@@ -548,14 +234,49 @@
                 <a href="#">&raquo;</a>
             </div>
         </section>
+        <!-- the section of paper listing ends -->
     </div>
     
+    <!-- the section of footer start -->
     <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>EduResources</h3>
+                <p>EduResources for all educational materials to support your learning journey.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="papers.html">Past Papers</a></li>
+                    <li><a href="guides.html">Study Guides</a></li>
+                    <li><a href="periodic-table.html">Virtual Periodic Table</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Our Social Media</h3>
+                <ul>
+                    <li><a href="#">Textbooks</a></li>
+                    <li><a href="#">Past Papers</a></li>
+                    <li><a href="#">Study Guides</a></li>
+                    <li><a href="#">Lecture Notes</a></li>
+                </ul>
+            </div>
+        </div>
         <div class="copyright">
-            &copy; 2023 EduResources. All rights reserved.
+            &copy; 2025 EduResources. All rights reserved.  Powered By GN Intellex
         </div>
     </footer>
-    
+    <!-- the section of footer ends -->
     <script>
         // Exam board selector functionality
         document.querySelectorAll('.board-btn').forEach(btn => {
@@ -566,12 +287,7 @@
             });
         });
         
-        // Filter functionality
-        document.querySelector('.apply-filters').addEventListener('click', function() {
-            // In a real implementation, this would filter the papers
-            alert('Filters applied! This would filter the paper list in a real implementation.');
-        });
-        
+
         // Pagination functionality
         document.querySelectorAll('.pagination a').forEach(link => {
             link.addEventListener('click', function(e) {
@@ -582,5 +298,39 @@
             });
         });
     </script>
+    <!-- functionality of website -->
+     <script src="assets/js/option.js"></script>
+     <script src="assets/js/pagination.js"></script>
+     <script>
+        document.querySelector('.apply-filters').addEventListener('click', function () {
+    const selectedBoard = document.getElementById('boards').value.toLowerCase();
+    const selectedSubject = document.getElementById('subject').value.toLowerCase();
+    const selectedYear = document.getElementById('year').value;
+    const selectedType = document.getElementById('paper-type').value.toLowerCase();
+
+    // Get all paper cards
+    const papers = document.querySelectorAll('.paper-card');
+
+    papers.forEach(paper => {
+        const paperBoard = paper.getAttribute('data-board').toLowerCase();
+        const paperSubject = paper.getAttribute('data-subject').toLowerCase();
+        const paperYear = paper.getAttribute('data-year');
+        const paperType = paper.getAttribute('data-type').toLowerCase();
+
+        // Check if the paper matches the selected filters
+        const matchesBoard = !selectedBoard || paperBoard === selectedBoard;
+        const matchesSubject = !selectedSubject || paperSubject === selectedSubject;
+        const matchesYear = !selectedYear || paperYear === selectedYear;
+        const matchesType = !selectedType || paperType === selectedType;
+
+        // Show or hide the paper based on the filters
+        if (matchesBoard && matchesSubject && matchesYear && matchesType) {
+            paper.style.display = 'block';
+        } else {
+            paper.style.display = 'none';
+        }
+    });
+});
+     </script>
 </body>
 </html>

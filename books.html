@@ -4,68 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Books - EduResources</title>
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/main.css">
+
     <style>
-        :root {
-            --primary: #3498db;
-            --secondary: #2ecc71;
-            --dark: #2c3e50;
-            --light: #ecf0f1;
-            --accent: #e74c3c;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
-        }
-        
-        header {
-            background-color: var(--dark);
-            color: white;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--light);
-        }
-        
-        .logo span {
-            color: var(--secondary);
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-        
-        nav ul li {
-            margin-left: 1.5rem;
-        }
-        
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        nav ul li a:hover {
-            color: var(--secondary);
-        }
-        
+
         .page-header {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
@@ -297,13 +240,7 @@
             border-color: var(--primary);
         }
         
-        footer {
-            background-color: var(--dark);
-            color: white;
-            padding: 3rem 2rem;
-            text-align: center;
-            margin-top: 3rem;
-        }
+
         
         @media (max-width: 768px) {
             .filter-row {
@@ -317,18 +254,19 @@
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo">Edu<span>Resources</span></div>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="books.html" class="active">Books</a></li>
-                <li><a href="papers.html">Past Papers</a></li>
-                <li><a href="guides.html">Study Guides</a></li>
-                <li><a href="login.html">Login</a></li>
-            </ul>
-        </nav>
-    </header>
+   <!-- the section of header start -->
+   <header>
+    <div class="logo">Edu<span>Resources</span></div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="books.html">Books</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+</header>
+<!-- the section of header ends -->
     
     <div class="page-header">
         <h1>Educational Books Library</h1>
@@ -522,11 +460,46 @@
         </section>
     </div>
     
-    <footer>
-        <div class="copyright">
-            &copy; 2023 EduResources. All rights reserved.
+   <!-- the section of footer start -->
+   <footer>
+    <div class="footer-content">
+        <div class="footer-column">
+            <h3>EduResources</h3>
+            <p>EduResources for all educational materials to support your learning journey.</p>
         </div>
-    </footer>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="papers.html">Past Papers</a></li>
+                <li><a href="guides.html">Study Guides</a></li>
+                <li><a href="periodic-table.html">Virtual Periodic Table</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h3>Our Social Media</h3>
+            <ul>
+                <li><a href="#">Textbooks</a></li>
+                <li><a href="#">Past Papers</a></li>
+                <li><a href="#">Study Guides</a></li>
+                <li><a href="#">Lecture Notes</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="copyright">
+        &copy; 2025 EduResources. All rights reserved.  Powered By GN Intellex
+    </div>
+</footer>
+<!-- the section of footer ends -->
     
     <script>
         // Filter functionality would go here
