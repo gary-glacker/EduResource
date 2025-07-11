@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Reading - EduResources</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
+<link rel="stylesheet" href="assets/css/text.css">
+  
+  </head>
+
+<body>
+
+    <!-- the section of header start -->
+    <header>
+        <div class="logo">Edu<span>Resources</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+
+            </ul>
+        </nav>
+    </header>
+    <!-- the section of header ends -->
+
+    <!-- main section of text reading start -->
+
+    <main>
+      <div class="text-input-container">
+          <textarea id="kinyarwanda-text" placeholder="Andika umwandiko wawe wa Kinyarwanda hano..."></textarea>
+          <div class="controls">
+              <button id="read-btn">Read</button>
+              <button id="pause-btn">Pause</button>
+              <button id="stop-btn">Stop</button>
+              <div class="voice-selector">
+                  <label for="voice-select">Select Speech:</label>
+                  <select id="voice-select"></select>
+              </div>
+              <div class="speed-control">
+                  <label for="rate">Speed:</label>
+                  <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+                  <span id="rate-value">1x</span>
+              </div>
+          </div>
+      </div>
+      
+
+  </main>
+
+    <!-- main section of text reading ends -->
+
+   
+    <!-- the section of footer start -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>EduResources</h3>
+                <p>EduResources for all educational materials to support your learning journey.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="books.html">Books</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="reading.html">Text Reading</a></li>
+                    <li><a href="papers.html">Past Papers</a></li>
+                    <li><a href="guides.html">Study Guides</a></li>
+                    <li><a href="periodic-table.html">Virtual Periodic Table</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Features</h3>
+                <ul>
+                    <li><a href="#">Textbooks</a></li>
+                    <li><a href="#">Past Papers</a></li>
+                    <li><a href="#">Study Guides</a></li>
+                    <li> Change Language <div id="google_translate_element"></div></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 EduResources. All rights reserved. Powered By GN Intellex
+        </div>
+    </footer>
+    <!-- the section of footer ends -->
+
+
+    <script src="assets/js/language.js"></script>
+    <script src="assets/js/test.js"></script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> 
+
+
+</body>
+
+</html>

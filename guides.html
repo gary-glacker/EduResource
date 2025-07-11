@@ -6,67 +6,7 @@
     <title>Study Guides - EduResources</title>
     <link rel="stylesheet" href="assets/css/main.css">
     <style>
-        :root {
-            --primary: #3498db;
-            --secondary: #2ecc71;
-            --dark: #2c3e50;
-            --light: #ecf0f1;
-            --accent: #e74c3c;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background-color: var(--light);
-            color: var(--dark);
-            line-height: 1.6;
-        }
-        
-        header {
-            background-color: var(--dark);
-            color: white;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--light);
-        }
-        
-        .logo span {
-            color: var(--secondary);
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-        
-        nav ul li {
-            margin-left: 1.5rem;
-        }
-        
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        nav ul li a:hover {
-            color: var(--secondary);
-        }
-        
+       
         .page-header {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
@@ -407,42 +347,9 @@
         <section class="filter-section">
             <h2>Find Your Study Guides</h2>
             <div class="filter-row">
-                <div class="filter-group">
-                    <label for="subject">Subject</label>
-                    <select id="subject">
-                        <option value="">All Subjects</option>
-                        <option value="math">Mathematics</option>
-                        <option value="physics">Physics</option>
-                        <option value="chemistry">Chemistry</option>
-                        <option value="biology">Biology</option>
-                        <option value="history">History</option>
-                        <option value="economics">Economics</option>
-                        <option value="programming">Programming</option>
-                    </select>
-                </div>
-                <div class="filter-group">
-                    <label for="level">Education Level</label>
-                    <select id="level">
-                        <option value="">All Levels</option>
-                        <option value="highschool">High School</option>
-                        <option value="college">College</option>
-                        <option value="university">University</option>
-                        <option value="professional">Professional</option>
-                    </select>
-                </div>
-                <div class="filter-group">
-                    <label for="format">Format</label>
-                    <select id="format">
-                        <option value="">All Formats</option>
-                        <option value="pdf">PDF</option>
-                        <option value="interactive">Interactive</option>
-                        <option value="video">Video Series</option>
-                        <option value="cheatsheet">Cheat Sheet</option>
-                    </select>
-                </div>
             </div>
             <div class="filter-row">
-                <div class="search-bar">
+                <div class="filter-group">
                     <label for="search">Search Guides</label>
                     <input type="text" id="search" placeholder="Enter keywords, topics, or authors...">
                 </div>

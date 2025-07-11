@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduResource - Terms and Conditions</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --accent-color: #4fc3f7;
+            --text-color: #333;
+            --light-bg: #f5f7fa;
+            --border-color: #ddd;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            padding: 0;
+            margin: 0;
+        }
+        
+        #app {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 20px 0 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 30px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .toc-container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .last-updated {
+            font-style: italic;
+            color: #666;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .accept-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+            margin: 10px 5px;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: var(--secondary-color);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        @media (max-width: 768px) {
+            #app {
+                padding: 10px;
+            }
+            
+            .toc-container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+        
+        .close-btn:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>EduResource Terms and Conditions</h1>
+            <p>Please read these terms carefully before using our services</p>
+        </header>
+        
+        <div class="toc-container">
+            <p class="last-updated">Last updated: <span id="current-date"></span></p>
+            
+            <h2>1. Introduction</h2>
+            <p>Welcome to EduResource ("we," "our," or "us"). These Terms and Conditions ("Terms") govern your use of our website, services, and applications (collectively, the "Services"). By accessing or using our Services, you agree to be bound by these Terms.</p>
+            
+            <h2>2. Eligibility</h2>
+            <p>To use our Services, you must:</p>
+            <ul>
+                <li>Be at least 13 years of age (or the minimum legal age in your jurisdiction)</li>
+                <li>Have the legal capacity to enter into these Terms</li>
+                <li>Not be prohibited from receiving our Services under applicable laws</li>
+            </ul>
+            
+            <h2>3. User Accounts</h2>
+            <p>When creating an account with EduResource:</p>
+            <ul>
+                <li>You must provide accurate and complete information</li>
+                <li>You are responsible for maintaining the confidentiality of your account credentials</li>
+                <li>You are responsible for all activities that occur under your account</li>
+                <li>You must notify us immediately of any unauthorized use of your account</li>
+            </ul>
+            
+            <h2>4. Content and Intellectual Property</h2>
+            <h3>4.1 Our Content</h3>
+            <p>All educational materials, software, graphics, designs, and other content provided by EduResource are protected by intellectual property laws and are the property of EduResource or its licensors.</p>
+            
+            <h3>4.2 User Content</h3>
+            <p>You retain ownership of any content you submit or post ("User Content"), but you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, and display your User Content in connection with the Services.</p>
+            
+            <h3>4.3 Prohibited Content</h3>
+            <p>You agree not to post or transmit any content that:</p>
+            <ul>
+                <li>Is illegal, harmful, or offensive</li>
+                <li>Infringes on intellectual property rights</li>
+                <li>Contains viruses or malicious code</li>
+                <li>Is false or misleading</li>
+                <li>Violates any third-party rights</li>
+            </ul>
+            
+            <h2>5. Acceptable Use</h2>
+            <p>You agree not to:</p>
+            <ul>
+                <li>Use the Services for any unlawful purpose</li>
+                <li>Attempt to gain unauthorized access to our systems</li>
+                <li>Interfere with the proper functioning of the Services</li>
+                <li>Use automated systems to access the Services without permission</li>
+                <li>Harass, threaten, or harm other users</li>
+            </ul>
+            
+            <h2>6. Privacy</h2>
+            <p>Your privacy is important to us. Our <a href="#" id="privacy-link">Privacy Policy</a> explains how we collect, use, and protect your personal information. By using our Services, you consent to our collection and use of your data as described in the Privacy Policy.</p>
+            
+            <h2>7. Payments and Subscriptions</h2>
+            <p>Certain features of our Services may require payment:</p>
+            <ul>
+                <li>You agree to pay all fees associated with your account</li>
+                <li>All fees are non-refundable unless otherwise stated</li>
+                <li>We may change our fees at any time with notice</li>
+                <li>Subscription services will automatically renew unless canceled</li>
+            </ul>
+            
+            <h2>8. Termination</h2>
+            <p>We may terminate or suspend your access to the Services at any time, without notice, for conduct that we believe violates these Terms or is harmful to other users, us, or third parties.</p>
+            
+            <h2>9. Disclaimers</h2>
+            <p>THE SERVICES ARE PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND. WE DO NOT WARRANT THAT THE SERVICES WILL BE UNINTERRUPTED OR ERROR-FREE. WE ARE NOT RESPONSIBLE FOR THE ACCURACY OR RELIABILITY OF ANY EDUCATIONAL CONTENT.</p>
+            
+            <h2>10. Limitation of Liability</h2>
+            <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, EDURESOURCE SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES RESULTING FROM YOUR USE OF THE SERVICES.</p>
+            
+            <h2>11. Changes to These Terms</h2>
+            <p>We may modify these Terms at any time. We will notify you of significant changes through our website or by email. Your continued use of the Services after changes constitutes acceptance of the new Terms.</p>
+            
+            <h2>12. Governing Law</h2>
+            <p>These Terms shall be governed by and construed in accordance with the laws of [Your Jurisdiction], without regard to its conflict of law provisions.</p>
+            
+            <h2>13. Contact Information</h2>
+            <p>If you have any questions about these Terms, please contact us at:</p>
+            <p>Email: terms@eduresource.example.com<br>
+            Address: 123 Education Street, Learning City, LC 12345</p>
+            
+            <div class="accept-section">
+                <h3>Acceptance of Terms</h3>
+                <p>By using our Services, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions.</p>
+                <button id="accept-btn" class="btn">I Accept</button>
+                <button id="decline-btn" class="btn btn-outline">I Decline</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; <span id="current-year"></span> EduResource. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Privacy Policy</h2>
+            <p>This is a summary of our Privacy Policy. The full policy is available on our website.</p>
+            <h3>Information We Collect</h3>
+            <ul>
+                <li>Personal information you provide (name, email, etc.)</li>
+                <li>Usage data and analytics</li>
+                <li>Cookies and similar technologies</li>
+            </ul>
+            
+            <h3>How We Use Your Information</h3>
+            <ul>
+                <li>To provide and improve our Services</li>
+                <li>To communicate with you</li>
+                <li>For security and fraud prevention</li>
+                <li>For legal compliance</li>
+            </ul>
+            
+            <h3>Sharing of Information</h3>
+            <p>We may share your information with:</p>
+            <ul>
+                <li>Service providers who assist us</li>
+                <li>Legal authorities when required</li>
+                <li>Affiliates and partners (with your consent)</li>
+            </ul>
+            
+            <button id="close-privacy-btn" class="btn">Close</button>
+        </div>
+    </div>
+    
+    <script>
+        // Set current date and year
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Modal functionality
+        const privacyLink = document.getElementById('privacy-link');
+        const privacyModal = document.getElementById('privacy-modal');
+        const closeBtn = document.querySelector('.close-btn');
+        const closePrivacyBtn = document.getElementById('close-privacy-btn');
+        
+        privacyLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            privacyModal.style.display = 'block';
+        });
+        
+        closeBtn.addEventListener('click', function() {
+            privacyModal.style.display = 'none';
+        });
+        
+        closePrivacyBtn.addEventListener('click', function() {
+            privacyModal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(e) {
+            if (e.target === privacyModal) {
+                privacyModal.style.display = 'none';
+            }
+        });
+        
+        // Acceptance buttons
+        const acceptBtn = document.getElementById('accept-btn');
+        const declineBtn = document.getElementById('decline-btn');
+        
+        acceptBtn.addEventListener('click', function() {
+            alert('Thank you for accepting our Terms and Conditions. You may now proceed to use our services.');
+            // In a real application, you would store this acceptance
+        });
+        
+        declineBtn.addEventListener('click', function() {
+            alert('You must accept our Terms and Conditions to use our services.');
+            // In a real application, you might redirect away or disable features
+        });
+    </script>
+</body>
+</html>

@@ -37,7 +37,7 @@
       resultsContainer.innerHTML = '';
       
       // Search through all resource cards
-      const resourceCards = document.querySelectorAll('.resource-card');
+      const resourceCards = document.querySelectorAll('.resource-card ');
       let foundResults = false;
 
       resourceCards.forEach(card => {
